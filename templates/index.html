@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personality Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 95vh;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px 40px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .container label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .container input[type="number"],
+        .container select {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 20px;
+            border: 1.8px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .container input[type="number"]:focus,
+        .container select:focus {
+            border-color: #5a9bf6;
+            outline: none;
+        }
+
+        .container input[type="submit"] {
+            width: 100%;
+            padding: 12px 0;
+            background-color: #5a9bf6;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .container input[type="submit"]:hover {
+            background-color: #3a7de0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Personality Prediction</h1>
+        <form method="POST" action="/predict">
+            <label>Time spent alone (hours per day):</label>
+            <input type="number" name="Time_spent_Alone" step="1" required><br>
+
+            <label>Stage fear (yes/no):</label>
+            <select name="Stage_fear" required>
+                <option value="">--Select--</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+
+            <label>Social event attendance (per month):</label>
+            <input type="number" name="Social_event_attendance" step="1" required><br>
+
+            <label>Going outside (times per week):</label>
+            <input type="number" name="Going_outside" step="1" required><br>
+
+            <label>Drained after socializing (yes/no):</label>
+            <select name="Drained_after_socializing" required>
+                <option value="">--Select--</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+
+            <label>Friends circle size:</label>
+            <input type="number" name="Friends_circle_size" step="1" required><br>
+
+            <label>Post frequency on social media (per week):</label>
+            <input type="number" name="Post_frequency" step="1" required><br>
+
+            <input type="submit" value="Predict">
+        </form>
+    </div>
+</body>
+</html>
